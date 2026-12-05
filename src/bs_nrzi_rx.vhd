@@ -14,6 +14,7 @@ entity bs_nrzi_rx is
 
     do     : out std_logic_vector(7 downto 0);
     valid  : out std_logic;
+    rx_se0 : out std_logic;
     active : out std_logic;
     rx_err : out std_logic;
     bs_err : out std_logic;
@@ -54,6 +55,8 @@ architecture rtl of bs_nrzi_rx is
   signal bit_cnt_inc_d : std_logic;
   signal h_reg_load_d  : std_logic;
 begin
+
+  rx_se0 <= se0d;
 
   se0 <= '1' when rx_dp = '0' and rx_dn = '0' else '0';
 
