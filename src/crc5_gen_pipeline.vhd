@@ -1,9 +1,9 @@
 architecture pipeline of crc5_gen_e is
   constant DATA_WIDTH_C : integer := 16;
-  type ppl_data_t is array (0 to N_STAGES_G) of std_logic_vector(DATA_WIDTH_C-1 downto 0);
+  type ppl_data_t is array (natural range <>) of std_logic_vector(DATA_WIDTH_C-1 downto 0);
 
-  signal ppl_data_i : ppl_data_t;
-  signal ppl_data_o : ppl_data_t;
+  signal ppl_data_i : ppl_data_t(1 to N_STAGES_G);
+  signal ppl_data_o : ppl_data_t(0 to N_STAGES_G);
   signal ppl_valid  : std_logic_vector(0 to N_STAGES_G);
   signal ppl_ready  : std_logic_vector(0 to N_STAGES_G);
 begin
